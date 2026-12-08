@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "files": {
+    "battleship.py": "b8748c4579a712e8214604a40fd7f1b6c6354fc3c7f90a9855728b203f658aae",
+    "blackjack.py": "9959fe24d47626731d9f3884fa6a2c52f1c5e1491dae4719878015ce1923a608",
+    "chess_game.py": "4039d4e2c229b75c7fc93178b3f7060625054618180d90a8e7205171abf62e2c",
+    "connect_four.py": "49695dd541b1cb51bc0d1bfc271a5a158e42d53fd3ab4b2952596518c6d4c58c",
+    "consent.py": "db518ca646bd9fa434e6e0d1db0222fc16558af82a52805ee96d7457d27d72c6",
+    "crypto.py": "575aba9cdb598fb46d7103ec82953fe3cb58e019de9b053eae63a35362cc626f",
+    "dots_boxes.py": "d74ce06cbc4a65f5615f7dcaf12d08a7aa5cdceb23f61e19e07d907d0f617f10",
+    "integrity.pyc": "91addcad0ee0651dd62e8af0cbdc97666760a237ee66e41313e0c850fb0729b8",
+    "legacy.txt": "1b35569104b8cf64bb9cbc6ce9298bab7bff12024a2352f0fa51d9db2e23f832",
+    "mafia.py": "03552173a50d20a2fad4b9dfe1ff6c3f5c6c09a931fe61ffef79167dfcdf4e5d",
+    "manager.py": "1e82084847583cb9a4270cd105e9aafed1fd089df49d5dc6bf910ca797877b32",
+    "manual.py": "868b31bfaa5954d2e802159311faac66c58898d35ba9268c365121572e66543c",
+    "net_manager.py": "04ebaca54b9a742058e01817dfa9b270487e7f8c298f6d84007f08b42b1ef46e",
+    "README.txt": "5126b024fc5c91c33998349d5c128a6ba5d5723aea02b9c2fb7f389ea8b407f8",
+    "roulette.py": "f7bfffdf04fb65fc1c34a9732f3b97f0f612583e78a170f4a845f434ace8df0b",
+    "signal_lost.py": "efc52343e319d97216d5c7cfa37a7455594660349d059ae8b932e63b2a24b8d4",
+    "tictactoe.py": "e14dcff9c8e1b9c26a4b24ac3b5b35c519511e81bf073ee69ad3ecd86b182390",
+    "uno.py": "261ee7410683b501422665604bbb75fbe5e5a7b45a44ec132d8f412a49ebe2a1",
+    "updater.py": "47baf0388acfc406a6b2c76cc49d7406e0cf1021dea6465021ccdee5f376873e",
+    "wordle.py": "0d57690aeb38a466409bb569f46ade4d62021d6133f99dacb95e86016f91149c",
+    "words.txt": "d62caa65d3417dce8f56c5bf4fecb011f54f73dd96f40ae3b9838439a01002c6",
+    "utils/install.py": "b29afe3271446f8587bf2c0ad279b2d5588cfb64dfbf8c184335abf4168bba74",
+    "utils/repo_host.py": "1bb02c3614c1feed64bde57c4a69559ab2bea65364221c48e8146189188a0f52"
+  }
+}
