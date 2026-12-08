@@ -3,123 +3,115 @@
 
 > **No internet. No accounts. No servers. No admin rights.**
 
-*(Yes, it is still called Python LAN Games even though almost everyone plays over Bluetooth or solo now. LAN play was the original idea and the name just stuck.)*
+## What Is PLG?
 
-Made by **NoSignal**, PLG is a folder of terminal games built on plain Python 3. You do not install anything and you do not need admin access. Just drop the folder on a PC and run it.
+PLG (Python LAN Games) is a self-contained hub of terminal games written entirely in plain Python 3, with zero third-party dependencies.
 
-> **GROUND RULE:** Only play this after you finish your CS lab work. Do not run this during actual classes.
+It started out as a simple way to play local multiplayer games over a shared network without installing heavy launchers, creating accounts, or needing administrator privileges on locked down machines. Over time, it grew into a full peer-to-peer game suite and solo roguelike launcher that lives inside a single folder. Even though most people use its Bluetooth mode or play solo against bots now, the original "LAN Games" name stuck.
 
-Before you can play, the game asks you to agree to a short pledge:
-* I will finish my tasks before I play.
-* I will not play during evaluations (practicals, vivas, tests).
-* I won't use this to skip work or mess with someone else's PC.
-* I will not modify the code.
-
-If you agree, you play. If not, the game closes.
+There is no installer and nothing gets written to your system registry. You drop the folder onto a Windows PC, launch `manager.py`, and everything runs straight inside the terminal.
 
 ---
 
-## The Mission
-School lab PCs block everything. Game sites are dead, launchers will not install, and half the time the network is locked down anyway.
+## How to Pass It Around
 
-That said, do not overuse this at all. Playing too much will hurt your own studies, and if people start abusing it, teachers will be forced to ban the apps and wipe them off the systems—and honestly, I would agree with them. So the power and the responsibility are in your hands. Have a little fun after you finish your work, just do not ruin it for everyone and get it banned.
+PLG is designed to spread peer-to-peer without relying on cloud drives or external websites.
 
-The goal is simple: get PLG onto every PC in every school lab we can, purely peer-to-peer. No cloud drives or websites that can get blocked—just passing the folder straight from one desk to the next.
-
-### How to Pass It Around
-> **WARNING:** Do **NOT** just right-click the folder and compress it to a ZIP. It will create a folder inside a folder and break the game for your friend.
+> **Important:** Do **not** just right-click the project folder and compress it into a ZIP file. That creates a nested folder structure that breaks module imports for whoever receives it.
 
 Instead, use the built-in packager:
 1. Open the game and go to the main menu.
 2. Select **`6. Package for Sharing`**.
-3. The game will generate a clean file called **`PLG_Shareable.zip`**.
+3. PLG will generate a clean archive named `PLG_Shareable.zip`.
 
-Send that ZIP file to your friend using **Windows Nearby Sharing**. If their PC does not pop up in Nearby Sharing, have them switch it to **"Everyone nearby"** in Windows Settings under `System > Nearby sharing`.
-
----
-
-## How to Launch It
-First, try just double-clicking `manager.py`. On some lab PCs that will pop it straight open.
-
-If nothing happens (or the window flashes and closes), open an IDE and run the file from there:
-* **Spyder** *(usually the school default)*: Open Spyder, open `manager.py`, and hit **Run (`F5`)**.
-* **VS Code**: Open the PLG folder, open `manager.py`, and hit **Run**.
-* **IDLE, PyCharm, or Thonny**: Open `manager.py` and hit **Run**.
-
-Just make sure all the files stay together in the same folder so the game can actually find the modules.
+Send `PLG_Shareable.zip` directly to another PC using **Windows Nearby Sharing** (or a USB drive). If the receiving PC doesn't show up in Nearby Sharing, set their discovery mode to **Everyone nearby** under **Windows Settings > System > Nearby sharing**.
 
 ---
 
-## What Is Inside
+## How to Launch
+
+First, try double-clicking `manager.py` directly. On many setups, that will open the terminal window immediately.
+
+If nothing happens—or if the window flashes and closes—launch it from a terminal or any Python IDE:
+* **Terminal / Command Prompt:** Open the PLG folder in your terminal and run `python manager.py`
+* **VS Code:** Open the PLG folder, open `manager.py`, and click **Run**
+* **Spyder / IDLE / PyCharm / Thonny:** Open `manager.py` and press **Run** (`F5` in Spyder)
+
+Keep all files together in the same root directory so the hub can locate its game modules and utilities.
+
+---
+
+## What's Inside
 
 ### Signal Lost (`signal_lost.py`)
-NoSignal's solo sci-fi survival roguelike set on a dying deep-space ship, the **USCSS Acheron**. Pick a class, hack locked terminals, manage your oxygen and suit battery, craft gear out of scrap, and fight your way up 6 decks to the escape pods before the reactor melts down.
+A solo sci-fi survival roguelike set aboard a dying deep-space vessel, the *USCSS Acheron*. Pick a character class, hack locked terminals, manage your oxygen supply and suit battery, craft gear out of salvaged scrap, and fight your way up 6 decks to the escape pods before the reactor melts down.
 
-### 10 Multiplayer and Bot Games
-1. **Tic Tac Toe**: 2P or solo vs. a bot.
-2. **Connect Four**: 2P or vs. a bot that blocks traps.
-3. **Chess**: Full rules (castling, en passant, promotion) plus 3 bot difficulties.
-4. **Russian Roulette**: 2 or more players or bots with custom cylinder sizes.
-   > **HEADS UP:** Getting eliminated will shut down the PC you are playing on. This is the intended behavior. Enable `SAFE_MODE` in `roulette.py` before playing if you do not want that to happen. No self-harm or real-world danger is endorsed. NoSignal is not responsible for lost work.
-5. **Wordle**: Solo 6-guess mode, or take turns setting secret 5-letter words for everyone else to guess.
-6. **Dots and Boxes**: 2 or more players or a bot on 3x3 to 6x6 grids.
-7. **Battleship**: Classic 8x8 grids. Saves each player's ship layout on their own PC so nobody can peek at the save file.
-8. **Blackjack**: Multi-seat table with fake chip stacks that save between sessions.
-   > **HEADS UP:** You will be asked to pledge that you will not use this to gamble with real money or anything of value. No gambling is endorsed here.
-9. **UNO**: 2 to 6 players or bots. Remember to type `"uno"` on your second-to-last card or you draw 5.
-10. **Mafia**: 4 to 12 players or bots. Live day chat, secret night roles (Mafia, Doctor, Detective, Jester), and town voting.
-
----
-
-## Security & Reverts
-PLG has a built-in tamper check. When you launch the game, it verifies that all the files are exactly as NoSignal wrote them. If someone edits the code to cheat (like giving themselves infinite chips), the game will refuse to start and tell you which file was changed.
-
-If you accidentally break the game or modify a file and want to fix it, do not panic. PLG has a built-in recovery system:
-1. When the tamper check fails, it will ask if you want to revert.
-2. Say **`y`**, and it will list the backup ZIPs inside the `utils/versions` folder.
-3. Pick the clean backup ZIP from the list.
-
-This will automatically restore the game to its original state, repair the tamper check, and relaunch.
+### 10 Multiplayer & Bot Games
+1. **Tic-Tac-Toe** — 2-player local/remote or solo against a bot.
+2. **Connect Four** — 2-player or vs. a bot that actively blocks traps.
+3. **Chess** — Full ruleset (castling, en passant, pawn promotion) plus 3 bot difficulty levels.
+4. **Russian Roulette** — 2+ players or bots with customizable cylinder sizes.
+   > **Heads Up:** Getting eliminated shuts down the PC you are playing on—this is intentional. Enable `SAFE_MODE` inside `roulette.py` before starting if you want to disable the shutdown trigger. No self-harm or real-world danger is endorsed, and NoSignal is not responsible for unsaved work.
+5. **Wordle** — Solo 6-guess mode, or pass-and-play where players take turns setting secret 5-letter words for everyone else to guess.
+6. **Dots and Boxes** — 2+ players or vs. a bot on `3x3` to `6x6` grids.
+7. **Battleship** — Classic `8x8` grids. Each player's ship layout is saved locally on their own machine so nobody can peek at the save file.
+8. **Blackjack** — Multi-seat table with virtual chip stacks that persist between sessions.
+   > **Disclaimer:** You will be asked to confirm that you will not use this game to gamble with real money or anything of value. No gambling is endorsed here.
+9. **UNO** — 2 to 6 players or bots. Remember to type `uno` when playing your second-to-last card or you automatically draw 5.
+10. **Mafia** — 4 to 12 players or bots featuring live day chat, secret night roles (*Mafia*, *Doctor*, *Detective*, *Jester*), and town voting.
 
 ---
 
-## Updates (Read This First)
-PLG can fetch an update from another PC running `utils/repo_host.py` (main menu option `4`), and `utils/install.py` can install a copy the same way. Both connect to whichever IP address you type in.
+## Playing with Friends (Bluetooth)
 
-* Only update or install from someone you personally know and trust.
-* An update runs code that came from another PC. PLG cannot check whether it is safe: the tamper check re-signs whatever gets installed, so a bad update will look perfectly clean.
-* If you are unsure who is hosting it, do not use it. The game works fine without ever updating.
-* NoSignal is not responsible for what a downloaded update does. This disclaimer is shown at the top every time you update. You are only asked to agree once: PLG remembers your answer in `consent.json` (delete that file to be asked again).
+For multiplayer, **use Bluetooth**. Shared Wi-Fi networks and local Ethernet often block peer-to-peer socket connections or trigger Windows Firewall admin prompts—Bluetooth bypasses all of that.
 
----
-
-## Playing With Friends (Use Bluetooth)
-Always use **Bluetooth** for multiplayer. School Wi-Fi and Ethernet almost always block local connections between PCs, and firewall popups ask for admin passwords. Bluetooth skips all of that.
-
-* **Pair once:** On both PCs, open `Windows Settings > Bluetooth and devices`, turn Bluetooth on, and pair the two computers together.
-* **Host a room:** Pick **`1. Host a Game`** then **`Bluetooth`**, hit `Enter` for the default channel (`4`), and read out the Bluetooth MAC address and Channel on your screen.
-* **Join a room:** Pick **`2. Join a Game`** then **`Bluetooth`**, type the host's MAC address and Channel, and you are in.
+1. **Pair once:** On both PCs, open **Windows Settings > Bluetooth & devices**, turn Bluetooth on, and pair the two machines.
+2. **Host a room:** Select **`1. Host a Game`** $\rightarrow$ **`Bluetooth`**, press `Enter` to accept the default channel (`4`), and share the displayed **Bluetooth MAC address** and **Channel** with your friend.
+3. **Join a room:** Select **`2. Join a Game`** $\rightarrow$ **`Bluetooth`**, enter the host's MAC address and Channel, and connect.
 
 ---
 
-## Handy In-Game Commands
+## In-Game Commands
 
-| Command | Action |
+| Command | Description |
 | :--- | :--- |
 | `say <message>` | Send a chat message to the lobby mid-game. |
-| `clear` / `cls` | Wipes the screen clean and redraws just the current board. |
-| `pause` / `save` | Saves your exact match to a local `.json` file and quits so you can close the window fast and pick it back up later. |
-| `resign` | Forfeit the current match and head back to the menu. |
+| `clear` / `cls` | Wipes the terminal screen and redraws only the current board. |
+| `pause` / `save` | Saves your exact match state to a local `.json` file and exits cleanly so you can resume later. |
+| `resign` | Forfeit the current match and return to the main menu. |
 
 ---
 
-## Quick Fixes
-* **Bluetooth will not connect:** Double-check that both PCs say **Paired** in Windows Bluetooth settings first, and make sure the host is already on the `"waiting for player(s) to join..."` screen before you hit Join.
-* **Signal Lost colors look weird in Spyder or IDLE:** Basic IDE consoles sometimes struggle with ANSI colors. If you want the full color HUD in Signal Lost, run it in VS Code's terminal or Windows Terminal.
-* **The game says `"INTEGRITY CHECK FAILED"`:** Someone has edited the code, or a file got corrupted. See the **Security & Reverts** section above to restore a clean copy.
-* **Saves are not sticking:** If you are on a lab PC where you do not have write access, the game cannot create the save files. You can still play, but you will have to finish your match in one sitting.
-* **Need the full rules?** Open the game and pick **`5. Game Manual`** (or read `manual.py`) for every rule, shortcut, and detail.
+## Security & File Recovery
+
+PLG includes a built-in integrity check. Every time you launch the hub, it verifies that all core files match NoSignal's original release. If a file is tampered with (for example, someone editing a script to give themselves infinite chips), the game refuses to boot and flags the modified file.
+
+If you accidentally corrupt or edit a file and want to restore a clean copy:
+1. When the integrity check fails, it will prompt you to revert.
+2. Type `y` to view the backup archives stored in `utils/versions`.
+3. Select a clean backup ZIP from the list—PLG will automatically extract it, restore the signatures, and relaunch.
 
 ---
 
-*Built by NoSignal. Finish your lab work first, then pass it on.*
+## Peer-to-Peer Updates
+
+PLG can pull updates directly from another machine running `utils/repo_host.py` (main menu option **`4`**), and `utils/install.py` can bootstrap a fresh copy the same way over an IP address.
+
+* **Only update from people you personally trust.** An update executes code transferred from another PC. Because the integrity check re-signs newly installed files, a malicious update will pass verification.
+* If you aren't sure who is hosting an update, skip it—PLG works completely offline without ever needing updates.
+* NoSignal is not responsible for third-party modifications. Your acceptance of this disclaimer is stored in `consent.json` (delete that file if you want to reset your choice).
+
+---
+
+## Troubleshooting
+
+* **Bluetooth won't connect:** Confirm both PCs show as *Paired* in Windows Bluetooth settings first, and make sure the host is already sitting on the `"waiting for player(s) to join..."` screen before the client hits Join.
+* **Weird colors in Signal Lost:** Older IDE consoles (like IDLE or basic Spyder consoles) sometimes struggle with ANSI escape codes. Run `manager.py` inside **Windows Terminal** or **VS Code's integrated terminal** for the full color HUD.
+* **`INTEGRITY CHECK FAILED` on startup:** A file was modified or corrupted. Follow the steps under **Security & File Recovery** above to roll back to a clean backup.
+* **Progress isn't saving:** If you are running PLG from a read-only directory without write permissions, local save files cannot be created. You can still play normally, though matches will need to be finished in one session.
+* **Need full game rules?** Launch the hub and select **`5. Game Manual`** (or open `manual.py`) for complete rules, controls, and shortcuts.
+
+---
+
+*Built by NoSignal.*
