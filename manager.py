@@ -8,14 +8,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MANIFEST_PATH = os.path.join(HERE, "manifest.json")
 
 if "--rebuild-manifest" in sys.argv:
-    pyc_path = os.path.join(HERE, "integrity.pyc")
     py_path = os.path.join(HERE, "integrity.py")
-    target = pyc_path if os.path.exists(pyc_path) else py_path
     
-    if not os.path.exists(target):
+    if not os.path.exists(py_path):
         sys.exit(1)
         
-    spec = importlib.util.spec_from_file_location("integrity", target)
+    spec = importlib.util.spec_from_file_location("integrity", py_path)
     integrity = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(integrity)
     integrity.build_manifest()
@@ -30,17 +28,17 @@ def _boot_check():
     except Exception:
         return False
         
-    pyc_path = os.path.join(HERE, "integrity.pyc")
-    if not os.path.exists(pyc_path):
+    py_path = os.path.join(HERE, "integrity.py")
+    if not os.path.exists(py_path):
         return False
         
-    with open(pyc_path, "rb") as f:
+    with open(py_path, "rb") as f:
         data = f.read()
         
     data = data.replace(b"\r\n", b"\n")
     h = hashlib.sha256(data).hexdigest()
     
-    if expected.get("integrity.pyc") != h:
+    if expected.get("integrity.py") != h:
         return False
         
     return True
@@ -50,8 +48,8 @@ if not _boot_check():
     print("The game cannot safely launch.")
     sys.exit(1)
 
-pyc_path = os.path.join(HERE, "integrity.pyc")
-spec = importlib.util.spec_from_file_location("integrity", pyc_path)
+py_path = os.path.join(HERE, "integrity.py")
+spec = importlib.util.spec_from_file_location("integrity", py_path)
 integrity = importlib.util.module_from_spec(spec)
 sys.modules["integrity"] = integrity
 spec.loader.exec_module(integrity)
@@ -533,10 +531,15 @@ def main():
             print("\n[SYSTEM] Access granted. Incoming transmission...")
             print(f"\n{bar}\n")
 
-            for ch in message:
+            for i, ch in enumerate(message):
                 sys.stdout.write(ch)
                 sys.stdout.flush()
-                time.sleep(0.4 if ch == "\n" else 0.03)
+                if ch == "\n":
+                    time.sleep(1.0)
+                elif ch in ".!?" and (i + 1 == len(message) or message[i + 1] in " \n"):
+                    time.sleep(0.7)
+                else:
+                    time.sleep(0.055)
 
             print(f"\n\n{bar}\n")
             input("press enter to exit...")
